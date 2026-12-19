@@ -2,12 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>The Deconsecration Initiative</title>
-<meta http-equiv="refresh" content="0; url=https://store.steampowered.com/app/4753470/?utm_source=creator_email&amp;utm_campaign=domain">
-<script>location.replace('https://store.steampowered.com/app/4753470/?utm_source=creator_email&utm_campaign=domain');</script>
+<title>Gwilym Humphreys · The Deconsecration Initiative</title>
+<style>
+  @font-face { font-family: Cute; src: url(retro-pixel-cute-prop.otf); font-display: swap }
+  @font-face { font-family: Arcade; src: url(retro-pixel-arcade.otf); font-display: swap }
+  body {
+    margin: 0;
+    background: #1f1714;
+    color: #e1e6ea;
+    font: clamp(20px, 5vw, 24px)/1.25 Cute, sans-serif;
+  }
+  main { margin: clamp(24px, 5vh, 64px) auto; width: min(640px, 90%) }
+  h1 { font:  normal clamp(16px, 5vw, 24px)/1.4 Arcade, monospace; color: #89baab; margin: 0 }
+  p { margin: 16px 0 }
+  video { display: block; width: 100%; height: auto; outline: 1px solid #e1e6ea }
+  a { color: #89baab; text-underline-offset: 4px }
+  a:hover, a:focus-visible { color: white }
+  .steam {
+    display: inline-block;
+    font: 16px/1.5 Arcade, monospace;
+    padding: 10px 16px;
+    background: #89baab;
+    color: #1f1714;
+    box-shadow: 0 4px #383f38;
+    text-decoration: none;
+  }
+  .steam:hover, .steam:focus-visible { background: #e1e6ea; color: #1f1714 }
+  .movie { position: relative }
+  button {
+    position: absolute; top: 6px; right: 6px;
+    background: #1f1714; color: #89baab; cursor: pointer;
+    font: 18px Cute, sans-serif; padding: 7px 10px; border: 1px solid;
+  }
+</style>
 </head>
 <body>
-<p><a href="https://store.steampowered.com/app/4753470/?utm_source=creator_email&amp;utm_campaign=domain">The Deconsecration Initiative on Steam</a></p>
+<main>
+  <h1>Hi, I'm Gwilym :)</h1>
+  <p>I'm making The Deconsecration Initiative, an incremental game about building a giant laser to kill a god, while the god corrupts your workers into slugs and other nonsense.</p>
+  <div class="movie"><video width="960" height="540" controls muted loop playsinline preload="none"
+    poster="poster.png" src="slug.mp4" aria-label="A worker turns into a slug. The god has gifted Gwilym with slughood."></video><button hidden type="button">Play</button></div>
+  <p>That's me. You can do this to your viewers too!</p>
+  <p>If you connect the game to Twitch, everyone who chats gets a worker named after them, or you can paste in a list of names yourself.</p>
+  <p><a class="steam" href="https://store.steampowered.com/app/4753470/?utm_source=creator_email&amp;utm_campaign=domain">Play on Steam</a></p>
+  <p><a href="https://impress.games/press-kit/gwilym/the-deconsecration-initiative">Screenshots, trailers and music credits</a></p>
+  <p>Cheers,<br>Gwilym</p>
+</main>
+<script>
+  const clip = document.querySelector('video');
+  const toggle = document.querySelector('button');
+  clip.controls = false;
+  toggle.hidden = false;
+  clip.onplay = () => toggle.textContent = 'Pause';
+  clip.onpause = () => toggle.textContent = 'Play';
+  toggle.onclick = () => clip.paused ? clip.play() : clip.pause();
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!motion.matches) clip.play().catch(() => {});
+  motion.addEventListener('change', () => { if (motion.matches) clip.pause() });
+</script>
 </body>
 </html>
